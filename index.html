@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pitný Režim</title>
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3105/3105807.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+               background: #000; color: white; display: flex; flex-direction: column; 
+               align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .circle { width: 200px; height: 200px; border-radius: 50%; border: 8px solid #1a1a1a;
+                  display: flex; flex-direction: column; align-items: center; justify-content: center;
+                  background: radial-gradient(circle, #004466 0%, #000 70%); transition: 0.3s; }
+        h1 { font-size: 3rem; margin: 0; color: #00d4ff; }
+        p { margin: 5px 0 0; opacity: 0.7; }
+        .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 40px; }
+        button { padding: 15px 25px; border-radius: 15px; border: none; background: #1a1a1a; 
+                 color: white; font-size: 1.1rem; font-weight: bold; active: background: #333; }
+        .reset { margin-top: 20px; background: none; color: #ff4545; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="circle" id="bg">
+        <h1 id="count">0</h1>
+        <p>ml dnes</p>
+    </div>
+
+    <div class="buttons">
+        <button onclick="addWater(250)">+ 250ml</button>
+        <button onclick="addWater(500)">+ 500ml</button>
+    </div>
+
+    <button class="reset" onclick="resetWater()">Vynulovat den</button>
+
+    <script>
+        let total = localStorage.getItem('water') ? parseInt(localStorage.getItem('water')) : 0;
+        const display = document.getElementById('count');
+
+        function updateDisplay() {
+            display.innerText = total;
+            localStorage.setItem('water', total);
+            // Malý vizuální efekt
+            document.getElementById('bg').style.borderColor = total >= 2000 ? '#4cd137' : '#1a1a1a';
+        }
+
+        function addWater(amount) {
+            total += amount;
+            updateDisplay();
+        }
+
+        function resetWater() {
+            if(confirm('Opravdu začít znovu?')) {
+                total = 0;
+                updateDisplay();
+            }
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>
